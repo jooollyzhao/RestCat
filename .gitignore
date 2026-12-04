@@ -1,0 +1,4 @@
+.DS_Store
+mac/build/
+windows/node_modules/
+windows/dist/

@@ -1,0 +1,26 @@
+{
+  "name": "restcat",
+  "productName": "歇会儿",
+  "version": "0.1.0",
+  "description": "歇会儿 RestCat：工作 40 分钟，像素小暹罗猫陪你护眼 20 秒、喝口水",
+  "main": "main.js",
+  "author": "jooollyzhao",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win zip --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.jooollyzhao.restcat",
+    "productName": "歇会儿",
+    "executableName": "RestCat",
+    "artifactName": "RestCat-Windows-x64.${ext}",
+    "files": ["main.js", "preload.js", "renderer/**", "assets/**", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": [{ "target": "zip", "arch": ["x64"] }], "icon": "assets/icon.png" }
+  }
+}

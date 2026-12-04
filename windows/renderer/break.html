@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="break">
+<canvas id="bg"></canvas>
+
+<div id="eye" class="stage hidden">
+  <h1>眼睛歇一下吧</h1>
+  <div class="sub">看看窗外或 6 米外的东西，慢慢眨眨眼</div>
+  <div class="halo"><div class="cat-box" id="cat-eye"></div></div>
+  <div class="ring">
+    <svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="42" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="8"/>
+      <circle id="arc" cx="46" cy="46" r="42" fill="none" stroke="#FF9C86" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg>
+    <div class="num" id="num">20</div>
+  </div>
+  <div class="breath-cue" id="cue">吸气～</div>
+</div>
+
+<div id="water" class="stage hidden">
+  <h1 id="w-title">去倒杯水喝吧 💧</h1>
+  <div class="sub" id="w-sub">喝完回来记一下才能继续哦，顺便走两步～</div>
+  <div class="cat-box" id="cat-water"></div>
+  <div class="progress"><div class="bar"><div id="w-bar"></div></div><div class="label" id="w-label"></div></div>
+  <div class="chips" id="chips"></div>
+  <div class="input-row">
+    <input id="custom" placeholder="其他 ml" inputmode="numeric">
+    <button class="btn" id="submit" disabled>喝好啦，记下</button>
+    <button class="link" id="skip" hidden>不喝了，去走走</button>
+  </div>
+</div>
+
+<div id="mini" class="mini" hidden><div class="cat-box" id="cat-mini"></div><div id="mini-text">看看远处，歇一下眼睛</div></div>
+<div class="tag" id="tag" hidden></div>
+<div class="emergency" id="emergency" hidden>开会/紧急情况：长按这里 3 秒退出<div class="fill" id="efill"></div></div>
+
+<script src="cat.js"></script>
+<script src="background.js"></script>
+<script src="break.js"></script>
+</body>
+</html>
