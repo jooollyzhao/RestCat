@@ -1,8 +1,8 @@
 {
   "name": "restcat",
-  "productName": "歇会儿",
+  "productName": "喵歇",
   "version": "0.1.0",
-  "description": "歇会儿 RestCat：工作 40 分钟，像素小暹罗猫陪你护眼 20 秒、喝口水",
+  "description": "喵歇 RestCat：工作 40 分钟，像素小暹罗猫陪你护眼 20 秒、喝口水",
   "main": "main.js",
   "author": "jooollyzhao",
   "license": "MIT",
@@ -16,7 +16,7 @@
   },
   "build": {
     "appId": "io.github.jooollyzhao.restcat",
-    "productName": "歇会儿",
+    "productName": "喵歇",
     "executableName": "RestCat",
     "artifactName": "RestCat-Windows-x64.${ext}",
     "files": ["main.js", "preload.js", "renderer/**", "assets/**", "package.json"],

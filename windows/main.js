@@ -1,4 +1,4 @@
-// 歇会儿 RestCat — Windows 版（Electron）。逻辑与 Mac 版一致：
+// 喵歇 RestCat — Windows 版（Electron）。逻辑与 Mac 版一致：
 // 键鼠活动累计计时；空闲/锁屏/睡眠 ≥ 3 分钟清零；麦克风/摄像头被占用 = 开会 → 推迟；
 // 到点全屏护眼 → 强制登记喝水才放行；底部长按 3 秒紧急退出。
 const { app, BrowserWindow, Tray, Menu, nativeImage, screen, powerMonitor, ipcMain, shell } = require('electron');
@@ -6,7 +6,9 @@ const path = require('path');
 const fs = require('fs');
 const { execFile } = require('child_process');
 
-if (process.env.RESTCAT_DATA) app.setPath('userData', process.env.RESTCAT_DATA);   // 测试用：隔离数据目录
+// 数据目录固定用英文名 RestCat，以后改中文名也不会丢数据；0.1.0 存在 %APPDATA%\歇会儿，首次启动搬过来
+const LEGACY_DATA = path.join(app.getPath('appData'), '歇会儿');
+app.setPath('userData', process.env.RESTCAT_DATA || path.join(app.getPath('appData'), 'RestCat'));   // RESTCAT_DATA：测试用隔离目录
 if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
 app.setAppUserModelId('io.github.jooollyzhao.restcat');
 
@@ -22,6 +24,9 @@ const breakSecs = () => cliBreak ?? settings.breakSeconds;
 
 function initData() {
   DATA = app.getPath('userData');
+  if (!process.env.RESTCAT_DATA && !fs.existsSync(DATA) && fs.existsSync(LEGACY_DATA)) {
+    try { fs.cpSync(LEGACY_DATA, DATA, { recursive: true }); } catch { /* 搬不动就从头开始 */ }
+  }
   fs.mkdirSync(DATA, { recursive: true });
   SETTINGS_FILE = path.join(DATA, 'settings.json');
   LOG_FILE = path.join(DATA, 'log.txt');
@@ -155,7 +160,7 @@ function refreshTray() {
   else if (manualPauseUntil) status = `已暂停到 ${hm(new Date(manualPauseUntil))}`;
   else if (meetingReason && workSeconds >= workSecs()) status = '会议中，休息已推迟';
   else status = `${mins} 分钟后休息`;
-  tray.setToolTip(`歇会儿 · ${status}`);
+  tray.setToolTip(`喵歇 · ${status}`);
   const info = (label) => ({ label, enabled: false });
   const items = [
     info(`已连续工作 ${Math.floor(workSeconds / 60)} 分钟 · ${status}`),
@@ -261,7 +266,7 @@ function endBreak(why, ml) {
 function openSettings(welcome) {
   if (settingsWin) { settingsWin.focus(); return; }
   settingsWin = new BrowserWindow({
-    width: 470, height: 440, resizable: false, maximizable: false, title: '歇会儿', autoHideMenuBar: true,
+    width: 470, height: 440, resizable: false, maximizable: false, title: '喵歇', autoHideMenuBar: true,
     backgroundColor: '#FFF6EF', icon: path.join(__dirname, 'assets/icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js') },
   });

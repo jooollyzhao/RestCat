@@ -1,11 +1,11 @@
 #!/bin/zsh
-# 歇会儿 RestCat — macOS 构建
-#   ./build.sh          本机架构，产出 build/歇会儿.app
+# 喵歇 RestCat — macOS 构建
+#   ./build.sh          本机架构，产出 build/喵歇.app
 #   ./build.sh --release  通用二进制（Apple 芯片 + Intel），打包免安装 build/RestCat-macOS-Universal.zip
 set -e
 cd "$(dirname "$0")"
 VERSION="${VERSION:-0.1.0}"
-APP="build/歇会儿.app"
+APP="build/喵歇.app"
 SRC=(src/main.swift src/cat.swift src/settings.swift)
 FW=(-framework Cocoa -framework SwiftUI -framework CoreAudio -framework CoreMediaIO -framework ServiceManagement)
 
@@ -26,8 +26,8 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleName</key><string>歇会儿</string>
-  <key>CFBundleDisplayName</key><string>歇会儿</string>
+  <key>CFBundleName</key><string>喵歇</string>
+  <key>CFBundleDisplayName</key><string>喵歇</string>
   <key>CFBundleIdentifier</key><string>io.github.jooollyzhao.restcat</string>
   <key>CFBundleVersion</key><string>$VERSION</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
@@ -43,6 +43,6 @@ codesign --force --deep -s - "$APP"
 echo "OK → $PWD/$APP"
 
 if [[ "$1" == "--release" ]]; then
-  (cd build && ditto -c -k --sequesterRsrc --keepParent "歇会儿.app" RestCat-macOS-Universal.zip)
+  (cd build && ditto -c -k --sequesterRsrc --keepParent "喵歇.app" RestCat-macOS-Universal.zip)
   echo "OK → $PWD/build/RestCat-macOS-Universal.zip"
 fi

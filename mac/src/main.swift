@@ -1,4 +1,4 @@
-// 歇会儿 RestCat 🐱（像素小暹罗猫）— 工作 40 分钟强制护眼 20 秒 + 提醒喝水走动
+// 喵歇 RestCat 🐱（像素小暹罗猫）— 工作 40 分钟强制护眼 20 秒 + 提醒喝水走动
 // 判定：连续键鼠活动计时；空闲/锁屏/睡眠 ≥ 3 分钟视为已经离开休息过 → 清零
 // 看视频：播放器持有防息屏断言时，空闲不清零，照样计时
 // 开会：麦克风被占用 / 会议 app 持续出声 / 摄像头开启 / 屏幕镜像投屏 → 推迟，结束 30 秒后再休息
@@ -715,7 +715,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func showSettings(welcome: Bool) {
         settingsWindow?.close()
         let w = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        w.title = "歇会儿"
+        w.title = "喵歇"
         w.isReleasedWhenClosed = false
         w.contentView = NSHostingView(rootView: SettingsView(welcome: welcome) { [weak self, weak w] in
             Settings.shared.onboarded = true

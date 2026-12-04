@@ -1,12 +1,15 @@
-# 歇会儿 · RestCat
+# 喵歇 · RestCat
 
-歇会儿是一只住在菜单栏（Windows 是任务栏右下角）的像素小暹罗猫。你连续工作 40 分钟，它就铺满屏幕陪你看远处 20 秒，让眼睛歇一歇；倒计时结束，它捧起水杯，等你去倒杯水、走两步，回来记下喝了多少，才放你回去工作。
+喵歇是一只住在菜单栏（Windows 是任务栏右下角）的像素小暹罗猫。你连续工作 40 分钟，它就铺满屏幕陪你看远处 20 秒，让眼睛歇一歇；倒计时结束，它捧起水杯，等你去倒杯水、走两步，回来记下喝了多少，才放你回去工作。
 
 **[下载 Mac 免安装版](https://github.com/jooollyzhao/RestCat/releases/latest/download/RestCat-macOS-Universal.zip)**　·　**[下载 Windows 免安装版](https://github.com/jooollyzhao/RestCat/releases/latest/download/RestCat-Windows-x64.zip)**　·　[版本记录](https://github.com/jooollyzhao/RestCat/releases)
 
 <p align="center">
-  <img src="media/break-eye.png" width="640" alt="圣诞季的护眼页：戴圣诞帽的小猫、20 秒倒计时、飘雪">
+  <img src="media/break.gif" width="480" alt="一次休息：小猫陪你伸懒腰，倒计时走完后捧起水杯，选 300 ml 记下">
+  <img src="media/actions.gif" width="210" alt="小猫的动作库：看远处、挥爪、伸懒腰、打哈欠、散步、甩尾巴、喝水、欢呼">
 </p>
+
+*动图来自 Windows 版界面的逐帧录制。为了让动图短一点，演示里的护眼倒计时缩成了 8 秒，实际默认 20 秒。*
 
 ## 一次休息是怎样的
 
@@ -15,8 +18,6 @@
 3. **喝水**，护眼结束后进入喝水页。选 100 / 200 / 300 / 500 ml 或自己填数字，点「喝好啦，记下」才会关掉。页面上有一条今日喝水进度条，喝够每日目标后会多出「不喝了，去走走」。
 
 <p align="center"><img src="media/break-water.png" width="640" alt="喝水页：小猫捧着杯子，今日喝水进度条和毫升选项"></p>
-
-![小猫的动作库](media/actions.png)
 
 ## 节日限定
 
@@ -32,13 +33,13 @@
 | 情人节 | 2/14 | 头顶小爱心 | 爱心 |
 | 你的生日 | 在设置里填 | 派对帽 | 彩纸 |
 
-![节日装](media/festivals.png)
+<p align="center"><img src="media/festivals.gif" width="260" alt="节日装轮播：圣诞帽、新年派对帽、春节红围巾、中秋月饼、万圣节女巫帽、情人节爱心、生日派对帽"></p>
 
 ## 第一次打开
 
 | 你的电脑 | 打开方法 | 小猫在哪里 |
 | --- | --- | --- |
-| macOS 14.2 或以上，Apple 芯片或 Intel Mac | 解压 ZIP，把「歇会儿.app」拖进「应用程序」，双击打开。 | 屏幕顶部菜单栏的 🐱，旁边显示还剩几分钟 |
+| macOS 14.2 或以上，Apple 芯片或 Intel Mac | 解压 ZIP，把「喵歇.app」拖进「应用程序」，双击打开。 | 屏幕顶部菜单栏的 🐱，旁边显示还剩几分钟 |
 | Windows 10 / 11，64 位 | 右键 ZIP 选「全部解压」，打开解压后的文件夹，双击 `RestCat.exe`。 | 任务栏右下角的小猫，也可能在隐藏图标里 |
 
 第一次打开会弹出设置页，可以按自己的习惯定：
@@ -50,15 +51,15 @@
 
 之后随时能在小猫菜单 → 设置 里改。想开机就有小猫陪着，在菜单里勾上「开机自动启动」。
 
-> **Mac 提示「无法打开」/「Apple 无法验证」？** 歇会儿采用本地签名，没有经过 Apple 公证。打开「系统设置 → 隐私与安全性」，在页面下方找到歇会儿，点「仍要打开」。
+> **Mac 提示「无法打开」/「Apple 无法验证」？** 喵歇采用本地签名，没有经过 Apple 公证。打开「系统设置 → 隐私与安全性」，在页面下方找到喵歇，点「仍要打开」。
 >
-> **Windows 弹出「Windows 已保护你的电脑」？** 歇会儿还没有做发行商签名。点「更多信息 → 仍要运行」。
+> **Windows 弹出「Windows 已保护你的电脑」？** 喵歇还没有做发行商签名。点「更多信息 → 仍要运行」。
 
 ## 怎么算「连续工作」
 
 - 键盘鼠标在用，就累计计时。
 - 不碰键鼠、锁屏或睡眠超过 3 分钟，就当你已经离开休息过，计时清零。
-- Mac 上看视频时，即使长时间不碰键鼠也会照常计时（播放器会让系统保持亮屏，歇会儿据此判断你在看）。Windows 版暂时做不到，看长视频会被当成离开。
+- Mac 上看视频时，即使长时间不碰键鼠也会照常计时（播放器会让系统保持亮屏，喵歇据此判断你在看）。Windows 版暂时做不到，看长视频会被当成离开。
 
 ## 开会怎么办
 
@@ -81,14 +82,14 @@
 
 | | Mac | Windows |
 | --- | --- | --- |
-| 喝水记录 `water.csv` | `~/Library/Application Support/RestCat/` | `%APPDATA%\歇会儿\` |
+| 喝水记录 `water.csv` | `~/Library/Application Support/RestCat/` | `%APPDATA%\RestCat\` |
 | 休息记录 `log.txt` | 同上 | 同上 |
 
 `water.csv` 每行一条（日期、时间、毫升），可以直接用 Excel 打开做统计。
 
 ## 自己构建
 
-- **Mac**（需要 Xcode 命令行工具）：`cd mac && ./build.sh`，产物在 `mac/build/歇会儿.app`；`./build.sh --release` 打包通用版 ZIP。
+- **Mac**（需要 Xcode 命令行工具）：`cd mac && ./build.sh`，产物在 `mac/build/喵歇.app`；`./build.sh --release` 打包通用版 ZIP。
 - **Windows**（Electron）：`cd windows && npm install && npm start` 本地运行；`npm run dist` 打包 ZIP。
 - 推送 `v*` 标签后，GitHub Actions 会自动打包两个平台的 ZIP 并发布到 Release。
 

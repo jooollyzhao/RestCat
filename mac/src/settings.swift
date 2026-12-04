@@ -62,7 +62,7 @@ struct SettingsView: View {
                 HStack(spacing: 14) {
                     PixelCat(t: ctx.date.timeIntervalSinceReferenceDate, action: .wave, festival: Festival.today(), size: 72)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(welcome ? "你好呀，我是歇会儿 🐾" : "设置")
+                        Text(welcome ? "你好呀，我是喵歇 🐾" : "设置")
                             .font(.system(size: 20, weight: .semibold, design: .rounded))
                             .foregroundStyle(Color.ink)
                         Text(welcome ? "先定几个小目标，之后随时能在菜单栏 🐱 → 设置 里改"

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../renderer/style.css">
+<style>
+  body { background: linear-gradient(160deg, #FFF6EF, #FFE9DD); }
+  #bg { position: fixed; inset: 0; }
+  .wrap { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  #name { font-size: 22px; font-weight: 600; padding: 4px 14px; border-radius: 14px; background: rgba(255,255,255,.6); }
+</style></head>
+<body><canvas id="bg"></canvas><div class="wrap"><div class="cat-box" id="cat"></div><div id="name"></div></div>
+<script src="../renderer/cat.js"></script>
+<script src="../renderer/background.js"></script>
+<script>
+  // ?action=wave  或  ?festival=christmas
+  const q = new URLSearchParams(location.search);
+  const festival = q.get('festival');
+  if (festival) SoftBackground.start(document.getElementById('bg'), festival);
+  else document.getElementById('bg').hidden = true;
+  const action = q.get('action') || 'cheer';
+  Cat.mount(document.getElementById('cat'), { size: 200, action, festival: festival || 'none', start: 0 });
+  document.getElementById('name').textContent = festival ? (Cat.TAGS[festival] || festival) : Cat.ACTION_NAMES[action];
+</script></body></html>

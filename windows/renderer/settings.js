@@ -9,7 +9,7 @@ const root = document.getElementById('root');
   root.innerHTML = `
     <div class="head">
       <div class="cat-box" id="c"></div>
-      <div><h2>${welcome ? '你好呀，我是歇会儿 🐾' : '设置'}</h2>
+      <div><h2>${welcome ? '你好呀，我是喵歇 🐾' : '设置'}</h2>
       <p>${welcome ? '先定几个小目标，之后随时能在任务栏右下角的小猫 → 设置 里改' : '改完马上生效'}</p></div>
     </div>
     <div class="row"><span>连续工作多久提醒</span><div class="stepper" data-k="workMinutes" data-min="15" data-max="120" data-step="5" data-unit="分钟"></div></div>
